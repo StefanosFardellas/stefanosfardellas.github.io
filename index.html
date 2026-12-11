@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stefanos Fardellas · Energy Economics, University of Patras</title>
+<meta name="description" content="Stefanos Fardellas, PhD candidate in Energy Economics at the University of Patras. Research on electricity markets, volatility spillovers, strategic bidding and market power.">
+<meta property="og:title" content="Stefanos Fardellas · Energy Economics">
+<meta property="og:description" content="PhD candidate in Energy Economics, University of Patras. Electricity markets, volatility spillovers, industrial organization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%230f5c5c%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia%22 font-size=%2228%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3ESF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1d2226;
+    --muted: #5b6470;
+    --line: #e4e0d8;
+    --accent: #0f5c5c;
+    --accent-soft: #e3efee;
+    --amber: #c27a1a;
+    --max: 980px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181b;
+      --surface: #1b2024;
+      --ink: #e8e6e1;
+      --muted: #a0a8b0;
+      --line: #2c3338;
+      --accent: #5fb3ad;
+      --accent-soft: #1f3331;
+      --amber: #e0a050;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 18px; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14.5px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; gap: 32px; } }
+  .who { display: flex; gap: 20px; align-items: center; margin-bottom: 22px; }
+  .avatar {
+    position: relative; flex: none; width: 92px; height: 92px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center;
+    font-family: "Source Serif 4", Georgia, serif; font-size: 32px; font-weight: 600;
+    overflow: hidden; border: 1px solid var(--line);
+  }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  .role { color: var(--muted); margin: 4px 0 0; font-size: 15.5px; }
+  .lede { font-size: 18px; margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1a1a; } }
+  .btn svg { width: 16px; height: 16px; }
+
+  figure.net { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 8px; }
+  figure.net svg { width: 100%; height: auto; display: block; }
+  figure.net figcaption { font-size: 12.5px; color: var(--muted); text-align: center; padding: 6px 0 4px; }
+  .node circle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .node text { font: 600 13px Inter, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .edge { stroke: var(--amber); fill: none; stroke-linecap: round; opacity: .85; }
+  .edge.weak { stroke: var(--muted); opacity: .45; }
+
+  /* Sections */
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 26px; margin: 0 0 20px; }
+  h3 { font-size: 16.5px; margin: 0 0 4px; font-weight: 600; line-height: 1.4; }
+  p { margin: 0 0 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+  .post { padding: 24px 26px; }
+  .post h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 21px; margin-bottom: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 0 0 16px; }
+  .gallery:empty { display: none; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline .when { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  dl.skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; margin: 0; }
+  dl.skills dt { font-weight: 600; }
+  dl.skills dd { margin: 0; color: var(--muted); }
+  @media (max-width: 560px) { dl.skills { grid-template-columns: 1fr; gap: 2px; } dl.skills dd { margin-bottom: 10px; } }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Stefanos Fardellas</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="who">
+          <div class="avatar" aria-hidden="true">SF<img src="photo.jpg" alt="" onerror="this.remove()"></div>
+          <div>
+            <h1>Stefanos Fardellas</h1>
+            <p class="role">PhD Candidate in Energy Economics · University of Patras</p>
+          </div>
+        </div>
+        <p class="lede">I study how electricity markets behave under liberalisation and the energy transition: how volatility spreads across markets, how producers bid strategically, and what this means for market power, price formation and regulation.</p>
+        <div class="links">
+          <a class="btn primary" href="cv.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            CV (PDF)
+          </a>
+          <a class="btn" href="mailto:sfardellas@ac.upatras.gr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+          <a class="btn" href="https://orcid.org/0009-0004-1360-2171">ORCID</a>
+          <a class="btn" href="https://www.linkedin.com/in/stefanos-fardellas/">LinkedIn</a>
+          <a class="btn" href="https://www.researchgate.net/profile/Stefanos-Fardellas-2">ResearchGate</a>
+          <a class="btn" href="https://www.webofscience.com/wos/author/record/QIT-1822-2026">Web of Science</a>
+          <a class="btn" href="https://github.com/StefanosFardellas">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="net">
+        <svg viewBox="0 0 360 260" role="img" aria-labelledby="netTitle">
+          <title id="netTitle">Illustrative network of volatility spillovers between European electricity markets</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="var(--amber)"/>
+            </marker>
+            <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="var(--muted)" opacity=".6"/>
+            </marker>
+          </defs>
+          <!-- strong spillovers -->
+          <path class="edge" stroke-width="4.5" marker-end="url(#ah)" d="M150 74 Q 112 90 92 112"/>
+          <path class="edge" stroke-width="3.5" marker-end="url(#ah)" d="M178 88 Q 196 126 200 152"/>
+          <path class="edge" stroke-width="3" marker-end="url(#ah)" d="M86 146 Q 120 182 168 182"/>
+          <path class="edge" stroke-width="2.5" marker-end="url(#ah)" d="M226 168 Q 262 166 282 144"/>
+          <path class="edge" stroke-width="2" marker-end="url(#ah)" d="M192 66 Q 240 50 270 60"/>
+          <!-- weak spillovers -->
+          <path class="edge weak" stroke-width="1.5" marker-end="url(#ahw)" d="M292 112 Q 300 90 292 82"/>
+          <path class="edge weak" stroke-width="1.5" marker-end="url(#ahw)" d="M100 170 Q 110 214 150 226"/>
+          <path class="edge weak" stroke-width="1.5" marker-end="url(#ahw)" d="M210 202 Q 214 220 200 228"/>
+          <g class="node"><circle cx="172" cy="64" r="22"/><text x="172" y="64">DE</text></g>
+          <g class="node"><circle cx="72" cy="128" r="22"/><text x="72" y="128">FR</text></g>
+          <g class="node"><circle cx="204" cy="178" r="22"/><text x="204" y="178">IT</text></g>
+          <g class="node"><circle cx="296" cy="64" r="20"/><text x="296" y="64">NO</text></g>
+          <g class="node"><circle cx="300" cy="130" r="20"/><text x="300" y="130">GR</text></g>
+          <g class="node"><circle cx="172" cy="232" r="18"/><text x="172" y="232">ES</text></g>
+        </svg>
+        <figcaption>Illustration: volatility spillovers between electricity markets, as in a Diebold–Yilmaz connectedness network.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I am a PhD candidate in Energy Economics at the <a href="https://www.econ.upatras.gr/">Department of Economics, University of Patras</a>, supervised by Assist. Prof. Nikolaos Chatzistamoulou, Prof. Konstantinos Kounetas (University of Patras) and Assoc. Prof. Elias Tsakas (Maastricht University). My doctoral studies are fully funded by the Andreas Mentzelopoulos Foundation.</p>
+      <p>Before economics, I trained as an electrical and computer engineer at the University of Patras, specialising in power systems and electricity markets. That background gives me a working knowledge of how the grid operates behind the prices I study.</p>
+      <p>My research sits between energy economics, applied econometrics and industrial organization.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <div class="grid2">
+        <article class="card">
+          <span class="tag">Work in progress</span>
+          <h3>Volatility Spillovers and Connectedness in Electricity Markets: A Meta-Analysis</h3>
+          <p class="meta">with Konstantinos Kounetas · Target journal: <em>Energy Economics</em></p>
+          <p>A quantitative synthesis of the empirical literature on volatility spillovers and market connectedness in electricity markets. We examine how reported spillover estimates vary with market, period and method, and test for publication bias using meta-regression.</p>
+          <p class="meta">Presented at the 12th International Conference on the Economics of Natural Resources and the Environment (ENVECON 2026), University of Thessaly, Volos, 27–28 November 2026.</p>
+          <div class="chips"><span class="chip">Meta-regression</span><span class="chip">Diebold–Yilmaz</span><span class="chip">GARCH-family models</span></div>
+        </article>
+        <article class="card">
+          <span class="tag">PhD project</span>
+          <h3>Analysis and Strategic Behavior in the Energy Market</h3>
+          <p class="meta">Doctoral thesis · 2025–2028</p>
+          <p>Game-theoretic and equilibrium analysis of how producers bid in liberalised electricity markets, and how strategic behaviour shapes price formation, market power and the case for regulation during the energy transition.</p>
+          <div class="chips"><span class="chip">Game theory</span><span class="chip">Market power</span><span class="chip">Market design</span></div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:32px">Conference presentations</h3>
+      <ul class="timeline">
+        <li>
+          <span class="when">Nov 2026</span>
+          <span>“Volatility Spillovers and Connectedness in Electricity Markets: A Meta-Analysis” (with K. Kounetas). 12th ENVECON, University of Thessaly, Volos, Greece.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <h2>News</h2>
+      <article class="card post">
+        <p class="meta"><time datetime="2026-11-28">November 2026</time> · Conference</p>
+        <h3>Presenting our meta-analysis at ENVECON 2026 in Volos</h3>
+        <div class="gallery"><img src="images/envecon-1.jpg" alt="Presenting at ENVECON 2026, Volos" onerror="this.remove()"><img src="images/envecon-2.jpg" alt="ENVECON 2026 conference session" onerror="this.remove()"></div>
+        <p>I presented our paper “Volatility Spillovers and Connectedness in Electricity Markets: A Meta-Analysis”, joint work with Prof. Konstantinos E. Kounetas, at the 12th International Conference on the Economics of Natural Resources and the Environment (ENVECON), hosted by the University of Thessaly in Volos.</p>
+        <p>The questions and comments after the session were especially valuable. They gave us new angles on how we compare evidence across studies and on how to frame our contribution, and they will directly shape the next version of the paper.</p>
+        <p>Many thanks to Prof. George Halkos and the organising committee for an excellent conference, and to all participants for the stimulating discussions. I also gratefully acknowledge the support of the Andreas Mentzelopoulos Foundation.</p>
+        <div class="chips"><span class="chip">#ENVECON</span><span class="chip">#EnergyEconomics</span><span class="chip">#ElectricityMarkets</span><span class="chip">#MetaAnalysis</span></div>
+        <p class="meta" style="margin:14px 0 0"><a href="https://www.linkedin.com/in/stefanos-fardellas/recent-activity/all/">See the post on LinkedIn →</a></p>
+      </article>
+      <ul class="timeline" style="margin-top:18px">
+        <li><span class="when">Feb 2026</span><span>Started as Teaching Assistant for undergraduate Industrial Organization.</span></li>
+        <li><span class="when">Nov 2025</span><span>Began my PhD in Energy Economics at the University of Patras, with a full scholarship from the Andreas Mentzelopoulos Foundation.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="wrap">
+      <h2>Teaching</h2>
+      <ul class="timeline">
+        <li>
+          <span class="when">Spring 2026</span>
+          <span><strong>Teaching Assistant, Industrial Organization</strong> (undergraduate), Department of Economics, University of Patras. Weekly tutorials and problem sets on market structure, oligopoly models and pricing strategy.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="wrap">
+      <h2>CV</h2>
+      <div class="grid2">
+        <div>
+          <h3 style="margin-bottom:10px">Education</h3>
+          <ul class="timeline">
+            <li><span class="when">2025 – present</span><span><strong>PhD in Energy Economics</strong><br>University of Patras</span></li>
+            <li><span class="when">2019 – 2025</span><span><strong>Integrated Master’s Diploma, Electrical &amp; Computer Engineering</strong><br>University of Patras · Power systems and electricity markets<br>Thesis: <a href="https://hdl.handle.net/10889/28325">“Application of Machine Learning Techniques in Smart Electricity Grids”</a></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">Scholarships &amp; awards</h3>
+          <ul class="timeline">
+            <li><span class="when">2025</span><span><strong>Andreas Mentzelopoulos Foundation Scholarship</strong><br>Full PhD scholarship, awarded for academic excellence and the originality of the research proposal.</span></li>
+          </ul>
+          <h3 style="margin:22px 0 10px">Certification</h3>
+          <ul class="timeline">
+            <li><span class="when">Licensed</span><span>Electrical Engineer, Technical Chamber of Greece (TEE)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:30px 0 12px">Methods &amp; tools</h3>
+      <dl class="skills">
+        <dt>Econometrics</dt><dd>Time-series and panel econometrics, connectedness (Diebold–Yilmaz), GARCH-family models, meta-regression</dd>
+        <dt>Theory &amp; modelling</dt><dd>Game theory, equilibrium models, optimisation, machine learning</dd>
+        <dt>Software</dt><dd>Python (pandas, NumPy, scikit-learn), R, Stata, MATLAB/Simulink, SQL, LaTeX</dd>
+        <dt>Languages</dt><dd>Greek (native), English (professional)</dd>
+      </dl>
+      <p style="margin-top:22px"><a class="btn primary" href="cv.pdf">Download full CV (PDF)</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="grid2">
+        <div>
+          <p><a href="mailto:sfardellas@ac.upatras.gr">sfardellas@ac.upatras.gr</a></p>
+          <p class="meta">Office 0.8, Department of Economics<br>University of Patras, Rio Campus<br>26504 Patras, Greece</p>
+        </div>
+        <div>
+          <p>I’m always happy to hear from researchers in energy economics, applied econometrics and industrial organization.</p>
+          <div class="links">
+            <a class="btn" href="https://orcid.org/0009-0004-1360-2171">ORCID</a>
+            <a class="btn" href="https://www.researchgate.net/profile/Stefanos-Fardellas-2">ResearchGate</a>
+            <a class="btn" href="https://www.webofscience.com/wos/author/record/QIT-1822-2026">Web of Science</a>
+            <a class="btn" href="https://www.linkedin.com/in/stefanos-fardellas/">LinkedIn</a>
+            <a class="btn" href="https://github.com/StefanosFardellas">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Stefanos Fardellas</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+</body>
+</html>
